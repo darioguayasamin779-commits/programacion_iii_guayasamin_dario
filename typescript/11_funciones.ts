@@ -70,3 +70,60 @@ const estadoActual: EstadoVuelo = {
 
 const mensajeEstado=evaluarEstadoVuelo(estadoActual);
 console.log(`Estado del vuelo: ${mensajeEstado}`);
+
+let energiaMazinger : number = 7000;
+let energiaInstituto : number = 5000;
+const capacidadMaxima : number = 10000;
+const reservaInstituto : number = 1000;
+
+function recargarMazinger(cantidadSolicitada: number): void{
+    if(!Number.isInteger(cantidadSolicitada) || cantidadSolicitada <= 0){
+        console.log("Cantidad solicitada inválida. Debe ser un número entero positivo.");
+        return;
+    }else {
+        const espacioDisponible:number=capacidadMaxima-energiaMazinger;
+        if(cantidadSolicitada>espacioDisponible){
+            console.log(`No se puede recargar ${cantidadSolicitada} vatios. Solo hay espacio para ${espacioDisponible} vatios.`);
+            return;
+        }else if(energiaInstituto-cantidadSolicitada<reservaInstituto){
+            console.log(`No se puede recargar ${cantidadSolicitada} vatios. El Instituto necesita mantener una reserva de ${reservaInstituto} vatios.`);
+            return;
+        }else{
+            energiaMazinger+=cantidadSolicitada;
+            energiaInstituto-=cantidadSolicitada;
+            console.log(`Recarga exitosa. Energía de Mazinger: ${energiaMazinger} vatios, Energía del Instituto: ${energiaInstituto} vatios.`);
+        }
+        console.log(`Energía de Mazinger: ${energiaMazinger}`);
+    }
+}
+recargarMazinger(2000);
+recargarMazinger(4000);
+
+console.table({ energiaMazinger, energiaInstituto });
+
+function calcularPotencia(potenciaBase: number, eficiencia: number, amplificador?: number): number {
+    let potenciaFinal: number = potenciaBase * eficiencia;
+    if(amplificador) {
+        potenciaFinal *= amplificador;
+    }
+    return potenciaFinal;
+}
+const potenciaBase: number = 200; 
+const eficiencia1: number = 0.85;
+const potenciaConAmplificador: number = calcularPotencia(potenciaBase, eficiencia1, 1.2);
+console.log(`Potencia con amplificador: ${potenciaConAmplificador} kW`);
+const potenciaSinAmplificador: number = calcularPotencia(potenciaBase, eficiencia1);
+console.log(`Potencia sin amplificador: ${potenciaSinAmplificador} kW`);
+
+function calcularDistanciaVuelo(energia: number, velocidad: number, consumoMinuto: number = 200, reserva: number = 2500): number {
+    const energiaUtilizable: number = Math.max(0, energia - reserva);
+    const minutosVuelo: number = energiaUtilizable / consumoMinuto;
+    const horasVuelo: number = minutosVuelo / 60;
+    return velocidad * horasVuelo;
+}
+const energiaDisponible: number = 7000;
+const velocidadVuelo: number = 300;
+const distanciaMaxima: number = calcularDistanciaVuelo(energiaDisponible, velocidadVuelo);
+console.log(`Distancia máxima de vuelo: ${distanciaMaxima.toFixed(2)} km`);
+const distanciaMaximaConParametros: number = calcularDistanciaVuelo(energiaDisponible, velocidadVuelo, 250, 2000);
+console.log(`Distancia máxima de vuelo con parámetros personalizados: ${distanciaMaximaConParametros.toFixed(2)} km`);
