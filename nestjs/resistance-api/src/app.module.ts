@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AppControllerMp } from './app.controller_mp_guayasamin_dario';
+import { AppServiceMp } from './app.service_mp_guayasamin_dario';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -16,7 +18,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'resistance-api',
     }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, AppControllerMp],
+  providers: [AppService, AppServiceMp],
 })
 export class AppModule {}
