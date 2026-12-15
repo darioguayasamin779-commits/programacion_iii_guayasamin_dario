@@ -4,6 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AppControllerMp } from './app.controller_mp_guayasamin_dario';
 import { AppServiceMp } from './app.service_mp_guayasamin_dario';
+import { PracticaModule } from './practica/practica.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -17,6 +18,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'resistance-api',
     }),
+    PracticaModule,
   ],
   controllers: [AppController, AppControllerMp],
   providers: [AppService, AppServiceMp],
