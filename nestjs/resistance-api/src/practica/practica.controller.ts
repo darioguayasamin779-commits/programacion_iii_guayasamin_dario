@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Query } from '@nestjs/common';
 import { PracticaService } from './practica.service';
 
 @Controller('practica')
@@ -31,5 +31,27 @@ export class PracticaController {
     @Get('area/:base/:altura')
     calcularArea(@Param('base') base: string, @Param('altura') altura: string ): any{
         return this.practicaService.calcularArea(base, altura);
+    }
+    @Post('estudiante')
+    estudiantePromedio(@Body() body: {nombre: string; apellido: string; edad: number; nota1: number; nota2: number; nota3: number} ): any{
+        return this.practicaService.estudiantePromedio(body);
+    }
+    @Post('estadisticas')
+    @HttpCode(200)
+    estadisticas(@Body('numeros') numeros: number[]) {
+        return this.practicaService.estadisticas(numeros);
+    }
+
+    // GET /practica/fizzbuzz/20
+    @Get('fizzbuzz/:hasta')
+    fizzbuzz(@Param('hasta', ParseIntPipe) hasta: number) {
+        return this.practicaService.fizzBuzz(hasta);
+    }
+
+    // POST /practica/palindromo    body: { "texto": "Anita lava la tina" }
+    @Post('palindromo')
+    @HttpCode(200)
+    palindromo(@Body('texto') texto: string) {
+        return this.practicaService.esPalindromo(texto ?? '');
     }
 }

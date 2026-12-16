@@ -5,6 +5,7 @@ import { AppService } from './app.service';
 import { AppControllerMp } from './app.controller_mp_guayasamin_dario';
 import { AppServiceMp } from './app.service_mp_guayasamin_dario';
 import { PracticaModule } from './practica/practica.module';
+import { VehiculosModule } from './vehiculos/vehiculos.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -19,6 +20,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'resistance-api',
     }),
     PracticaModule,
+    VehiculosModule,
   ],
   controllers: [AppController, AppControllerMp],
   providers: [AppService, AppServiceMp],
